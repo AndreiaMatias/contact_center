@@ -1,6 +1,6 @@
-#EDP
+# EDP
 
-##Business Context
+## Business Context
 
 EDP (Energias de Portugal) is a major global, vertically integrated utility company headquartered in Lisbon, Portugal, focused on renewable energy generation, networks, and client solutions. With 12,500+ employees and a presence in 14 countries, it is a world leader in clean energy, with nearly 90% of its generation derived from renewables. 
 
@@ -174,3 +174,10 @@ Role:
 - Higher revenue per client
 - Longer sales cycle
 - Strong consultative and customized approach
+
+## EDA
+
+Both RAW and STG dataset have 5420 rows.
+
+Before analyzing the data, the following changes were made:
+-  

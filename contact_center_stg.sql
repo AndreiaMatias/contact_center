@@ -9,7 +9,7 @@ WITH
       Touchpoint_ID,
       City AS Postal_Code,
       NULLIF(Postal_Code, "NA") AS City,  -- replaces "NA" with NULL
-      NULLIF(Zone, "NA") AS Zone,  -- replaces "NA" with NULL
+      contact_center.clean_text_basic(NULLIF(Zone, "NA")) AS Zone,  -- replaces "NA" with NULL
       Tenure_of_client,
       CASE
         WHEN Tenure_of_client IS NULL OR Tenure_of_client = 0 THEN 0
@@ -84,11 +84,11 @@ WITH
     FROM `cursoanalytics-479714.contact_center.raw_contact_center_data` r
   ),
   reliable_postal_codes AS (
-    SELECT DISTINCT postal_code, COUNT(zone)
+    SELECT DISTINCT postal_code, COUNT(DISTINCT zone)
     FROM correct_column_names
     WHERE zone IS NOT NULL
     GROUP BY postal_code
-    HAVING COUNT(ZONE) = 1
+    HAVING COUNT(DISTINCT ZONE) = 1
   ),
   zone_mapping AS (
     SELECT DISTINCT c.postal_code, c.zone
