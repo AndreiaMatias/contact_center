@@ -132,7 +132,9 @@ WITH
           THEN 'RECURRING'
         ELSE 'UNKNOWN'
         END AS Billing_Type,
-      CASE
+      CASE 
+        WHEN REGEXP_CONTAINS(Type_of_Service, r'COMUNIDADE SOLAR')
+          THEN 'COMUNIDADE_SOLAR'
         WHEN REGEXP_CONTAINS(Type_of_Service, r'SOLAR')
           THEN 'SOLAR'
         WHEN REGEXP_CONTAINS(Type_of_Service, r'RE:DY')
@@ -142,7 +144,17 @@ WITH
         WHEN REGEXP_CONTAINS(Type_of_Service, r'PACK')
           THEN 'PACK'
         WHEN REGEXP_CONTAINS(Type_of_Service, r'CEME|WALLBOX|MOBILIDADE')
-          THEN 'MOBILIDADE ELETRICA'
+          THEN 'MOBILIDADE_ELETRICA'
+        WHEN REGEXP_CONTAINS(Type_of_Service, r'SAUDE|ESTOMATOLOGIA')
+          THEN 'SAUDE'
+        WHEN REGEXP_CONTAINS(Type_of_Service, r'CERTIFICACAO|CERTGAS')
+          THEN 'CERTIFICACAO'
+        WHEN REGEXP_CONTAINS(Type_of_Service, r'ASSISTENCIA TECNICA|MANUTENCAO|REVISAO|TRAB')
+          THEN 'ASSISTENCIA_TECNICA'
+        WHEN REGEXP_CONTAINS(Type_of_Service, r'FATURA')
+          THEN 'FATURACAO'
+        WHEN REGEXP_CONTAINS(Type_of_Service, r'ENERGIA')
+          THEN 'ENERGIA'
         ELSE 'OTHER'
         END AS Product_Category,
       Type_of_Tariff,
@@ -305,6 +317,7 @@ SELECT
   END AS Operation_Level_3,
   Contact_Start_Date,
   Contact_Closing_Date,
+  DATETIME_DIFF(Contact_Closing_Date, Contact_Start_Date, MINUTE) AS HT,
   Contact_Method,
   Creation_Date,
   Response_Date,
