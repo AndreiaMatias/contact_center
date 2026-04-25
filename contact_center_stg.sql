@@ -79,7 +79,7 @@ WITH
       Alert_Assigned_Date_and_Time,
       UPPER(Current_status_of_alert) AS Current_status_of_alert,
       Contact_Closing_Area,
-      Client_No_Client___Cat,
+      COALESCE(Client_No_Client___Cat, 'UNKNOWN') AS Client_No_Client___Cat,
       UPPER(Mean_of_answer) AS Mean_of_answer
     FROM `cursoanalytics-479714.contact_center.raw_contact_center_data` r
   ),
@@ -225,6 +225,8 @@ SELECT
   Electric_power,
   Operation_Level_1,
   Operation_Level_2,
+  CASE WHEN Operation_Level_2 = 'GESTAO DO(S) CONTRATO(S) EDP C' THEN 'GESTAO DE CONTRATOS' 
+    WHEN Operation_Level_2 = 'ADESAO A EDP C' THEN 'ADESAO' ELSE Operation_Level_2 END AS Operation_Level_2_clean,
   CASE
     WHEN CONTAINS_SUBSTR(Operation_Level_3, "CONTRAT") AND CONTAINS_SUBSTR(Operation_Level_3, "ALTERACAO") THEN "CONTRATO - ALTERACAO"
     WHEN CONTAINS_SUBSTR(Operation_Level_3, "CONTRAT") AND CONTAINS_SUBSTR(Operation_Level_3, "2ª VIA") THEN "CONTRATO - 2ª VIA - DOCUMENTO"
@@ -320,15 +322,23 @@ SELECT
   DATETIME_DIFF(Contact_Closing_Date, Contact_Start_Date, MINUTE) AS HT,
   Contact_Method,
   Creation_Date,
+  EXTRACT(DATE FROM Creation_Date) AS Date,
   Response_Date,
+  DATETIME_DIFF(Response_Date, Creation_Date, DAY) AS HT_response,
   Relapse,
-  Contact_escalated,
+  CASE 
+    WHEN Contact_escalated = 'INMEDIATE' THEN 'IMMEDIATE'
+    WHEN Contact_escalated = 'SCALED' THEN 'ESCALATED'
+    ELSE Contact_escalated END AS Contact_escalated,
   Alert_Type_Generated,
   Likelihood_To_Recommend,
   Overall_Satisfaction,
   OSAT_with_Operator,
   Overall_Effort,
-  CC_Problem_Resolved,
+  CASE 
+    WHEN CC_Problem_Resolved = True THEN 'YES'
+    WHEN CC_Problem_Resolved = False THEN 'NO'
+    ELSE null END AS CC_Problem_Resolved,
   Call_Center_wait_time,
   Call_Center_duration_of_the_call,
   Call_Center_OSat_with_operator,
@@ -348,7 +358,9 @@ SELECT
   Alert_Assigned_Date_and_Time,
   Current_status_of_alert,
   Contact_Closing_Area,
-  Client_No_Client___Cat,
+  CASE WHEN Client_No_Client___Cat = 'CLI' THEN 'CLIENT'
+    WHEN  Client_No_Client___Cat = 'NO CLI'THEN 'NO CLIENT'
+    ELSE 'UNKNOWN' END AS Is_Client,
   Mean_of_answer
 FROM enriched_base;
 

@@ -228,11 +228,15 @@ FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`
 GROUP BY Alert_Type_Generated
 ORDER BY pct DESC;
 
---Likelihood_To_Recommend
+--Likelihood_To_Recommend - 12% are 0
 SELECT Likelihood_To_Recommend, (COUNT(*) / (SELECT COUNT(*) FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`)) * 100 AS pct
 FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`
 GROUP BY Likelihood_To_Recommend
 ORDER BY pct DESC;
+
+SELECT *
+FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`
+WHERE Likelihood_To_Recommend = 0 AND contact_method = 'IVR';
 
 -- AVG is 6.87%
 SELECT AVG(Likelihood_To_Recommend)
