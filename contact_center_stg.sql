@@ -338,7 +338,7 @@ SELECT
   CASE 
     WHEN CC_Problem_Resolved = True THEN 'YES'
     WHEN CC_Problem_Resolved = False THEN 'NO'
-    ELSE null END AS CC_Problem_Resolved,
+    ELSE "NO ANSWER" END AS CC_Problem_Resolved,
   Call_Center_wait_time,
   Call_Center_duration_of_the_call,
   Call_Center_OSat_with_operator,

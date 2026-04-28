@@ -443,21 +443,21 @@ GROUP BY Contact_Closing_Area
 ORDER BY pct DESC;
 
 -- Client_No_Client___Cat 69% no client
-SELECT DISTINCT Client_No_Client___Cat
+SELECT DISTINCT Is_Client
 FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`;
 
-SELECT Client_No_Client___Cat, (COUNT(*) / (SELECT COUNT(*) FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`)) * 100 AS pct
+SELECT Is_Client, (COUNT(*) / (SELECT COUNT(*) FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`)) * 100 AS pct
 FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`
-GROUP BY Client_No_Client___Cat
+GROUP BY Is_Client
 ORDER BY pct DESC;
 
 -- Client_No_Client___Cat 69% no client
-SELECT DISTINCT Client_No_Client___Cat
+SELECT DISTINCT Is_Client
 FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`;
 
-SELECT Client_No_Client___Cat, (COUNT(*) / (SELECT COUNT(*) FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`)) * 100 AS pct
+SELECT Is_Client, (COUNT(*) / (SELECT COUNT(*) FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`)) * 100 AS pct
 FROM `cursoanalytics-479714.contact_center.stg_contact_center_data`
-GROUP BY Client_No_Client___Cat
+GROUP BY Is_Client
 ORDER BY pct DESC;
 
 -- Mean_of_answer 18% telephone
