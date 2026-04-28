@@ -66,10 +66,12 @@ WITH
       Call_Center_operator_knowledge,
       Call_Center_clarity_of_the_information,
       Call_Center_operator_empathy,
-      Call_Center_not_resolved_reason__required_information,
-      Call_Center_not_resolved_reason__security_protocol,
-      Call_Center_not_resolved_reason__line_cut,
-      Call_Center_not_resolved_reason__other,
+      CASE
+        WHEN Call_Center_not_resolved_reason__required_information = true THEN "REQUIRED INFORMATION"
+        WHEN Call_Center_not_resolved_reason__security_protocol = TRUE THEN 'SECURITY PROTOCOL'
+        WHEN Call_Center_not_resolved_reason__line_cut = TRUE THEN 'LINE CUT'
+        WHEN Call_Center_not_resolved_reason__other THEN 'OTHER'
+        ELSE NULL END AS not_resolved_reason,
       UPPER(Customer_Next_Steps) AS Customer_Next_Steps,
       UPPER(Support_Required_From) AS Support_Required_From,
       Alert_Open_Date___Time,
@@ -181,10 +183,7 @@ WITH
       Call_Center_operator_knowledge,
       Call_Center_clarity_of_the_information,
       Call_Center_operator_empathy,
-      Call_Center_not_resolved_reason__required_information,
-      Call_Center_not_resolved_reason__security_protocol,
-      Call_Center_not_resolved_reason__line_cut,
-      Call_Center_not_resolved_reason__other,
+      not_resolved_reason,
       Customer_Next_Steps,
       Support_Required_From,
       Alert_Open_Date___Time,
@@ -345,10 +344,7 @@ SELECT
   Call_Center_operator_knowledge,
   Call_Center_clarity_of_the_information,
   Call_Center_operator_empathy,
-  Call_Center_not_resolved_reason__required_information,
-  Call_Center_not_resolved_reason__security_protocol,
-  Call_Center_not_resolved_reason__line_cut,
-  Call_Center_not_resolved_reason__other,
+  not_resolved_reason,
   Customer_Next_Steps,
   Support_Required_From,
   Alert_Open_Date___Time,
